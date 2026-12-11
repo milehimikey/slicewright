@@ -1,81 +1,84 @@
 # Slicewright
 
-Slicewright is an agentic software development lifecycle built on event
-modeling. Agents propose slices of behavior, humans ratify them, and machines
-check that the implementation stays true to what was ratified — agents
-propose, humans ratify, machines check — using
-[`em`](https://www.npmjs.com/package/@milehimikey/em) and
-[`em-sdd-bridge`](https://www.npmjs.com/package/em-sdd-bridge) as the
-toolset, with the [Meridian Goods](https://github.com/milehimikey/meridian-goods)
-demo as the proof artifact.
+Slicewright is a way to build software with agents, on event modeling.
+People describe the business as slices of behavior and sign each one.
+Agents build exactly what was signed. Tools refuse work that was not
+signed, and check afterwards that the code still matches.
 
-**Status: early — evidence stated at its exact size.** See
-[narrative/09](narrative/09-early-credible-tryable.md) for what's
-demonstrated, what's argued from one or two dated data points, and what's
-still just argument.
+**Agents propose. Humans ratify. Machines check.**
 
-## Read the story
+The toolset is [`em`](https://github.com/milehimikey/em), a command-line
+tool with skills for Claude Code and Codex. Any agent, and any harness
+that runs agents, can be used with it.
 
-The narrative runs nine beats, one file per beat:
+**Status: early.** The method has been used to build one system twice.
+It has not yet been run by a team that did not write it. Evidence is
+stated at its exact size wherever it appears.
 
-1. [Code got cheap. Correctness of intent didn't.](narrative/01-code-got-cheap.md)
-2. [SDD stalled where it started: on documents](narrative/02-sdd-stalled-on-documents.md)
-3. [Describe the business process, not the intended code](narrative/03-describe-the-business-process.md)
-4. [A ratified slice IS the spec](narrative/04-a-ratified-slice-is-the-spec.md)
-5. [Every change is add, change, or remove a slice](narrative/05-change-is-add-change-remove.md)
-6. [Two loops: demand and supply](narrative/06-two-loops.md)
-7. [The Meridian Goods walkthrough](narrative/07-the-meridian-goods-walkthrough.md)
-8. [Governance without ripping anything out](narrative/08-governance-without-ripping-out.md)
-9. [Early, credible, tryable today](narrative/09-early-credible-tryable.md)
+## Start here
 
-## Watch it or present it
+| You have | Go to |
+|---|---|
+| Thirty minutes | [quickstart/](quickstart/): take one slice through review, sign-off and the build gate, by yourself |
+| An hour, and want to understand it | [method/](method/): the whole method, one page per part |
+| Slices to hand to agents | [method/build.md](method/build.md), then [method/harness.md](method/harness.md) |
+| A team and a month | [playbook/](playbook/): a four-week pilot (being rewritten; read the method first) |
+| A skeptical audience | [narrative/](narrative/): the argument, in nine beats |
 
-- [`walkthrough/`](walkthrough/) — the locked, presenter-ready script for the
-  Meridian Goods walkthrough (the full ~25-minute version and a 5-minute
-  teaser), pinned to `em 1.8.0` / `em-sdd-bridge 0.4.0`.
-- [`decks/`](decks/) — two Marp-markdown slide decks derived from that
-  script (teaser and full walkthrough), rendered locally with
-  `npx @marp-team/marp-cli` — no account or install required.
+## The method on one screen
 
-## The toolset
+```
+model ─▶ specify ─▶ review ─▶ ratify ─▶ build ─▶ merge ─▶ conform ─▶ rule
+                     human     human              human               human
+```
 
-- [`em`](https://www.npmjs.com/package/@milehimikey/em) — the CLI, MCP
-  server, and facilitation skill for event modeling: model, slice, validate,
-  export, conform. [Source](https://github.com/milehimikey/em).
-- [`em-sdd-bridge`](https://www.npmjs.com/package/em-sdd-bridge) — bridges a
-  ratified `em` slice doc straight into a spec-kit-based SDD flow, either as
-  a real filesystem symlink or a generated spec with literal invariant
-  back-references. [Source](https://github.com/milehimikey/em-sdd-bridge).
-- [`em-portal`](https://github.com/milehimikey/em-portal) — **0.1.0, in
-  development, not yet on npm.** A separate, fully static site built from
-  `em export`/`em status` JSON: a read-only multi-model browser with a
-  status-first landing page. Decided and scaffolded, not yet exercised by
-  a real pilot — see [narrative/09](narrative/09-early-credible-tryable.md).
-- [`em-tracker-bridge`](https://github.com/milehimikey/em-tracker-bridge) —
-  **0.1.0, in development, not yet on npm.** The same thin-adapter shape as
-  `em-sdd-bridge`, aimed at an org's issue tracker (Linear first) instead of
-  an SDD tool: mirrors a ratified slice's lifecycle status into it without
-  `em` itself becoming a tracker.
+- **A slice** is one step of the business process. Its document is the
+  spec; nothing else sits between it and the code.
+- **Two people sign it** before it is built: one that it is understood,
+  one that it is to be built. The signature is a hash of the text.
+- **One slice is one pull request**, built by an agent from the signed
+  document, merged by a person.
+- **Conformance** compares merged code with the model on a cadence. An
+  agent reports; a person rules.
 
-## The proof artifact
+## What is here
 
-[Meridian Goods](https://github.com/milehimikey/meridian-goods) is a small
-ecommerce ordering system, modeled and implemented end to end with this
-toolset — eight slices, four patterns, one completed conform-and-ratify
-cycle with a dated report.
+| Directory | What it is | State |
+|---|---|---|
+| [quickstart/](quickstart/) | One slice through the loop, with a small example model | Current |
+| [method/](method/) | The method: lifecycle, modeling, build, harnesses, conformance, roles | Current |
+| [playbook/](playbook/) | A four-week team pilot | Written for an earlier version |
+| [narrative/](narrative/) | The case for the method, and its evidence | Written for an earlier version |
+| [walkthrough/](walkthrough/), [decks/](decks/) | A presenter's script and slides | Out of date; being re-recorded |
 
-## Try it
+Versions, and what "current" was checked against, are in
+[VERSIONS.md](VERSIONS.md).
 
-This is a pilot invitation, not a product launch with a sales team behind
-it. If your team already runs an SDD tool, point `em-sdd-bridge` at one
-ratified slice and watch it refuse an unratified one. If you don't, the
-whole loop — model, gate, implement, conform, ratify — is the complete
-pipeline; there's nothing else to install underneath it. See
-[narrative/09](narrative/09-early-credible-tryable.md) for exactly what
-we're asking a pilot for.
+## The tools
 
-Ready to actually run one? [`playbook/`](playbook/) is the adoption
-playbook: pilot selection criteria, the four roles, a week-by-week 4-week
-arc with verified commands, the metrics a pilot commits to collecting, and
-the governance mapping for your review board — everything a team that has
-never seen `em` needs to start from the playbook alone.
+- [`em`](https://github.com/milehimikey/em): model, validate, sign,
+  plan, record, check. A CLI, an MCP server, and a plugin of skills and
+  sub-agents.
+- A **harness**, when you are building many slices at once. `em`'s own
+  `/em:engagement` skill is the simplest. Any orchestrator that keeps
+  `em`'s [harness contract](method/harness.md) will do; percheron, built
+  alongside this method, is the worked example and will be linked here
+  when it is public.
+- [`em-sdd-bridge`](https://github.com/milehimikey/em-sdd-bridge), if you
+  already use spec-kit: it hands a ratified slice to spec-kit as the
+  spec, and refuses an unratified one.
+
+## The proof
+
+[toolshed](https://github.com/milehimikey/toolshed) is a neighborhood
+tool-lending system: 85 slices in eight storylines, 32 of them shipped,
+built by agents, most of it under a harness, with one person ratifying
+and merging.
+Its repository holds the model, every signed slice, the engagement
+ledgers and the conformance reports.
+
+## Try it, and say what happened
+
+Do the [quickstart](quickstart/). If something in it does not behave as
+written, or the method fails you in an instructive way, open an issue on
+this repository. A failure report is worth as much here as a success.

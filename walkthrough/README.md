@@ -1,5 +1,11 @@
 # Walkthrough
 
+> **Locked to em 1.8.0 and the Meridian Goods demo, and out of date.**
+> Several commands in the script no longer exist under those names. It is
+> being re-recorded on [toolshed](https://github.com/milehimikey/toolshed)
+> at the version in [VERSIONS.md](../VERSIONS.md). To see the loop today,
+> use the [quickstart](../quickstart/).
+
 The locked, presenter-ready script for the Meridian Goods walkthrough,
 pinned to `em 1.8.0` / `em-sdd-bridge 0.4.0`:
 
