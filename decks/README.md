@@ -1,5 +1,9 @@
 # Decks
 
+> **Derived from the em 1.8.0 walkthrough, and out of date with it.** They
+> will be rebuilt when the walkthrough is re-recorded. See
+> [VERSIONS.md](../VERSIONS.md).
+
 Two Marp-markdown presentation decks derived from the locked
 `walkthrough/` script, pinned to `em 1.8.0` / `em-sdd-bridge 0.4.0`:
 

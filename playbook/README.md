@@ -1,5 +1,12 @@
 # The adoption playbook
 
+> **Written against em 1.10.0 (September 2026) and not yet brought up to
+> date.** The four-week arc and the selection criteria still hold. The
+> lifecycle (it lacks the review gate), the roles, the install commands
+> and the hand-collected metrics do not: read the [method](../method/)
+> first, and use `em metrics` where the playbook says to count by hand.
+> A rewrite is in progress. See [VERSIONS.md](../VERSIONS.md).
+
 Everything a team that has never seen `em` needs to start a 4-week
 Slicewright pilot from this directory alone. The [narrative](../narrative/)
 makes the case and states its evidence; this playbook is the path from

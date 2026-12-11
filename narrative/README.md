@@ -1,5 +1,11 @@
 # Narrative
 
+> **Written against em 1.8.0 to 1.9.0 (August 2026) and not yet brought
+> up to date.** The argument stands. The lifecycle, the commands and the
+> evidence table have moved on: where a beat disagrees with the
+> [method](../method/), the method is right. See
+> [VERSIONS.md](../VERSIONS.md).
+
 One file per arc beat lands here. Table of contents:
 
 1. `01-code-got-cheap`
